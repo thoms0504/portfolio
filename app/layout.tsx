@@ -5,6 +5,8 @@ import { Nav } from '@/components/nav/Nav'
 import { RevealObserver } from '@/components/ui/RevealObserver'
 import { ChatWidget } from '@/components/chatbot/ChatWidget'
 import { LanguageProvider } from '@/components/i18n/LanguageProvider'
+import { ViewsProvider } from '@/components/views/ViewsProvider'
+import { SiteViews } from '@/components/views/SiteViews'
 import { Tx } from '@/components/i18n/Tx'
 import './globals.css'
 
@@ -54,32 +56,37 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <LanguageProvider>
-          <a href="#main-content" className="skip-link">
-            <Tx en="Skip to content" id="Lewati ke konten" />
-          </a>
-          <Nav />
-          <RevealObserver />
-          <main id="main-content" tabIndex={-1}>
-            {children}
-          </main>
-          <footer className="border-t border-line bg-surface">
-            <div className="max-w-content mx-auto page-px py-10 flex flex-col gap-6 text-small text-muted">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div>
-                  <span className="font-semibold" style={{ color: 'var(--text)' }}>Thomson Sibuea</span>
-                  <span className="ml-2 opacity-60">· Data Scientist & Full-Stack Developer</span>
+          <ViewsProvider>
+            <a href="#main-content" className="skip-link">
+              <Tx en="Skip to content" id="Lewati ke konten" />
+            </a>
+            <Nav />
+            <RevealObserver />
+            <main id="main-content" tabIndex={-1}>
+              {children}
+            </main>
+            <footer className="border-t border-line bg-surface">
+              <div className="max-w-content mx-auto page-px py-10 flex flex-col gap-6 text-small text-muted">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div>
+                    <span className="font-semibold" style={{ color: 'var(--text)' }}>Thomson Sibuea</span>
+                    <span className="ml-2 opacity-60">· Data Scientist & Full-Stack Developer</span>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <span className="opacity-60">Lampung, Indonesia</span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-4">
-                  <span className="opacity-60">Lampung, Indonesia</span>
-                </div>
+                <p className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-line pt-6 opacity-60">
+                  <span>
+                    &copy; {new Date().getFullYear()} Thomson Sibuea.{' '}
+                    <Tx en="All rights reserved." id="Seluruh hak cipta dilindungi." />
+                  </span>
+                  <SiteViews />
+                </p>
               </div>
-              <p className="border-t border-line pt-6 opacity-60">
-                &copy; {new Date().getFullYear()} Thomson Sibuea.{' '}
-                <Tx en="All rights reserved." id="Seluruh hak cipta dilindungi." />
-              </p>
-            </div>
-          </footer>
-          <ChatWidget />
+            </footer>
+            <ChatWidget />
+          </ViewsProvider>
         </LanguageProvider>
       </body>
     </html>
