@@ -1,10 +1,11 @@
 'use client'
 
 import Image from 'next/image'
-import { ArrowUpRight, ImageIcon, PlayCircle } from 'lucide-react'
+import { ArrowUpRight, Eye, ImageIcon, PlayCircle } from 'lucide-react'
 import { TechLogo } from '@/components/ui/TechLogo'
 import { Tx } from '@/components/i18n/Tx'
 import { useLang } from '@/components/i18n/LanguageProvider'
+import { useViews } from '@/components/views/ViewsProvider'
 import type { Project } from '@/types'
 
 interface ProjectCardProps {
@@ -16,15 +17,20 @@ const MAX_LOGOS = 6
 
 export function ProjectCard({ project, onOpen }: ProjectCardProps) {
   const { lang } = useLang()
+  const { projects: projectViews, recordProjectView } = useViews()
   const year = project.period.start.slice(0, 4)
   const hasDocs = project.images.length > 0 || project.videos.length > 0
+  const viewCount = projectViews[project.slug] ?? 0
   const extra = project.stack.length - MAX_LOGOS
 
   return (
     <button
       type="button"
       className="pcard"
-      onClick={() => onOpen(project.slug)}
+      onClick={() => {
+        recordProjectView(project.slug)
+        onOpen(project.slug)
+      }}
       aria-haspopup="dialog"
       aria-label={
         lang === 'id' ? `Buka detail ${project.title}` : `Open details for ${project.title}`
@@ -90,7 +96,7 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
           </span>
         )}
 
-        {hasDocs && (
+        {(hasDocs || viewCount > 0) && (
           <span
             className="absolute right-3 top-3 inline-flex items-center gap-2 rounded-md px-2 py-1 text-xs"
             style={{
@@ -101,6 +107,15 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
               color: 'var(--text-muted)',
             }}
           >
+            {viewCount > 0 && (
+              <span
+                className="inline-flex items-center gap-1"
+                title={lang === 'id' ? `${viewCount} kali dilihat` : `${viewCount} views`}
+              >
+                <Eye size={12} aria-hidden="true" />
+                {viewCount}
+              </span>
+            )}
             {project.images.length > 0 && (
               <span className="inline-flex items-center gap-1">
                 <ImageIcon size={12} aria-hidden="true" />
