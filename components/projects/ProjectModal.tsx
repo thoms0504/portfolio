@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Image from 'next/image'
-import { ChevronLeft, ChevronRight, ExternalLink, FileText, ImageIcon, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, ExternalLink, Eye, FileText, ImageIcon, X } from 'lucide-react'
 import { TechBadge } from '@/components/ui/TechBadge'
 import { TechLogo } from '@/components/ui/TechLogo'
 import { TECH_CATEGORIES, getTech } from '@/lib/tech'
 import { Tx } from '@/components/i18n/Tx'
 import { useLang } from '@/components/i18n/LanguageProvider'
+import { useViews } from '@/components/views/ViewsProvider'
 import type { Project } from '@/types'
 
 interface ProjectModalProps {
@@ -25,6 +26,7 @@ const toParagraphs = (value?: string) =>
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const { lang } = useLang()
+  const { projects: projectViews } = useViews()
   const [tab, setTab] = useState<Tab>('description')
   const [viewer, setViewer] = useState<number | null>(null)
   const [mounted, setMounted] = useState(false)
@@ -32,6 +34,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const closeRef = useRef<HTMLButtonElement>(null)
 
   const docCount = project.images.length + project.videos.length
+  const viewCount = projectViews[project.slug] ?? 0
   const year = project.period.start.slice(0, 4)
 
   const paragraphs = useMemo(() => toParagraphs(project.content), [project.content])
@@ -119,6 +122,15 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <p className="eyebrow mb-3">
               {project.category}
               {year && <span className="text-muted"> / {year}</span>}
+              {viewCount > 0 && (
+                <span
+                  className="ml-2 inline-flex items-center gap-1 text-muted"
+                  title={lang === 'id' ? `${viewCount} kali dilihat` : `${viewCount} views`}
+                >
+                  <Eye size={12} aria-hidden="true" />
+                  {viewCount} <Tx en="views" id="dilihat" />
+                </span>
+              )}
             </p>
             <h2 id={titleId} className="text-h2 mb-4">
               {project.title}
