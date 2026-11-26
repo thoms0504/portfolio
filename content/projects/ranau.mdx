@@ -1,0 +1,20 @@
+---
+title: "RANAU — Sistem Prediksi dan Estimasi Kewilayahan Lampung"
+slug: "ranau"
+summary: "Map-based dashboard that turns Lampung regional indicators into historical trends, forecasts and transparent model metrics."
+category: "Data/AI"
+featured: true
+order: 1
+period:
+  start: "2026-11"
+  end: ""
+stack: ["TypeScript", "Next.js", "Tailwind CSS", "MapLibre GL JS", "react-map-gl", "OpenStreetMap", "Recharts", "Python", "FastAPI", "SQLite", "NumPy", "Docker", "Vercel"]
+repoUrl: "https://github.com/thoms0504/ranau"
+demoUrl: "https://ranau-web.vercel.app/"
+---
+
+RANAU is a map-first MVP for exploring regional indicators across Provinsi Lampung. It combines five years of history (2021–2025) with 1–3 year projections and shows how each number was produced, so planners can spot direction rather than only the current value.
+
+Main features: drill-down choropleth from kabupaten/kota to kecamatan to desa/kelurahan with breadcrumbs; indicator, ranking, profile and comparison panels; a year slider with a clear boundary between actual and projected values; thematic indicators covering poverty, rice production, micro enterprises, senior-high participation, stunting, road condition, population and flood risk; comparison of up to six regions with trends, uncertainty intervals and tables; model cards with MAE/RMSE and the active algorithm; and CSV/GeoJSON export.
+
+The backend is FastAPI + SQLite with NumPy-only models: baselines, pooled ridge and an ensemble chosen through rolling-origin backtesting. Every value is clearly labelled `dummy-v1` while development data is in use; manual observations and real CSV seeds override dummy cells and recompute parent aggregates. Lightweight admin screens handle bulk import, retraining and job status.
