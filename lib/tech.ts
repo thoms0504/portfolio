@@ -115,6 +115,9 @@ const REGISTRY: Record<string, Entry> = {
   Firebase: { category: 'database', icon: 'firebase' },
   Matplotlib: { category: 'ai', mono: 'Mp', color: '11557C' },
   PyMuPDF: { category: 'ai', mono: 'Py', color: 'E5484D' },
+  statsmodels: { category: 'ai', mono: 'sm', color: '4051B5' },
+  linearmodels: { category: 'ai', mono: 'lm', color: '7C3AED' },
+  SciPy: { category: 'ai', mono: 'Sc', color: '0C55A5' },
   openpyxl: { category: 'tools', mono: 'xl', color: '1D9B5E' },
 
   // DevOps & tools
