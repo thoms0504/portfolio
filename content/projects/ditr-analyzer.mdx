@@ -10,11 +10,11 @@ period:
   end: ""
 stack: ["Python", "Streamlit", "PyMuPDF", "Pandas", "NumPy", "SQLite", "Plotly", "statsmodels", "linearmodels", "SciPy", "openpyxl"]
 repoUrl: "https://github.com/thoms0504/DITR-analyzer"
-demoUrl: ""
+demoUrl: "https://ditr-analyzer.streamlit.app/"
 ---
 
 DITR Analyzer is a research tool that reads annual reports and scores each company-year on Digital Transformation Practices (DITR). Every number can be traced back to the PDF page it came from, so the results can be checked and reproduced.
 
 Main features: a four-step guided flow from PDF upload to results; automatic detection of the Management Discussion and Analysis (MD&A) pages; keyword search with a 72-code dictionary and optional OCR; manual coding validation with an audit log; entropy-weighted DITR scores; a quick mode that scores a PDF against a frozen reference sample without creating a project; panel merging with financial data, descriptive statistics, correlation and fixed or random effects regression; and method reports and replication packages for export.
 
-It is built with Streamlit over a separate Python core that can also be called from a notebook. The desktop version keeps all data on the user's computer.
+It is built with Streamlit over a separate Python core that can also be called from a notebook. The desktop version keeps all data on the user's computer. The online demo offers the quick analysis mode and the user guide; project-based features run in the local desktop version.
